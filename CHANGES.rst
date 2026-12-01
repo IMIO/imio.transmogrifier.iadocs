@@ -12,6 +12,8 @@ Changelog
   [chris-adam]
 - Added tests and `collective.behavior.internalnumber`, `collective.transmogrifier`, `plone.base` to install_requires.
   [chris-adam]
+- Dropped support for Python 3.10.
+  [chris-adam]
 
 2.0 (unreleased)
 ------------------
