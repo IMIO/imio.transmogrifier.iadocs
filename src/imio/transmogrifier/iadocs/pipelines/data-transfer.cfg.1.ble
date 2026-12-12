@@ -18,7 +18,7 @@ default_o_send_mode = post
 default_contact = contacts/notencoded "Non encodé"
 generic_service = contacts/plonegroup-organization/reprise-de-donnees "Reprise de données"
 default_creation_date = 20000501-1200
-default_tg = 3x
+default_tg = 1
 default_category =
 to_treat = 10
 permitted_sections = 0abcdefFhilmp1qrstuwxy
@@ -199,7 +199,7 @@ pipeline =
 ;    l__custom_service_id_correct
     l__treating_groups_insert
 ;    l__1_recipient_groups_set
-    l__1_category_id_insert
+;    l__1_category_id_insert
     l__contact_set
     l__1_sender_as_text_set
     l__mail_type_insert
@@ -253,7 +253,7 @@ pipeline =
 #    p__assigned_user ?
     p__1_sender_set
 ;    p__default_contact_set
-    p__1_category_id_insert
+;    p__1_category_id_insert
     p__mail_type_insert
     p__1_nature_insert
     p__send_modes_insert
@@ -1474,7 +1474,7 @@ yield = 1
 
 [l__need]
 blueprint = imio.transmogrifier.iadocs.need_other
-parts = abce
+parts = abc
 
 [lq__pickle_c_r]
 blueprint = imio.transmogrifier.iadocs.pickle_data
@@ -1510,7 +1510,7 @@ d_condition = python:storage['commit'] is True and 'l__to_correct_only' not in t
 [l__1_E_only]
 blueprint = imio.transmogrifier.iadocs.condition
 condition1 = python: modules['imio.transmogrifier.iadocs.utils'].is_in_part(transmogrifier, 'l') and item.get('_bpk') == u'e_mail_i'
-condition2 = python: item.get('_etype') in ('E', 'I')
+condition2 = python: item.get('_etype') in ('E', 'I') and item['reception_date'] != "0"
 
 [l__batched]
 blueprint = imio.transmogrifier.iadocs.condition
@@ -1681,7 +1681,7 @@ value = python:item['_eid']
 blueprint = imio.transmogrifier.iadocs.inserter
 condition = python: modules['imio.transmogrifier.iadocs.utils'].is_in_part(transmogrifier, 'l') and item.get('_bpk') == u'e_mail_i'
 key = string:_type
-value = python:FAIL(item['_source_id'] == u'295' or item['_nature_id'] == u'180') and 'dmsincoming_email' or 'dmsincomingmail'
+value = python:item['_source_id'] == u'10' and 'dmsincoming_email' or 'dmsincomingmail'
 
 [l__1_parent_insert]
 blueprint = imio.transmogrifier.iadocs.parent_path_insert
@@ -1812,7 +1812,7 @@ store_key = e_mail_i
 
 [p__need]
 blueprint = imio.transmogrifier.iadocs.need_other
-parts = abce
+parts = abc
 
 [p__1_mail_read]
 # read mails csv file
@@ -1868,7 +1868,7 @@ dates = outgoing_date %Y%m%d 0 mail_date %Y%m%d 1 due_date %Y%m%d 1 creation_dat
 blueprint = imio.transmogrifier.iadocs.inserter
 condition = python: modules['imio.transmogrifier.iadocs.utils'].is_in_part(transmogrifier, 'p') and item.get('_bpk') == u'e_mail_o' and item['creation_date'] is None
 key = string:creation_date
-value = python:item['outgoing_date']
+value = python:item['creation_date'] or item['outgoing_date']
 
 [p__modification_date_insert]
 # insert modification date
