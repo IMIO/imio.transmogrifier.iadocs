@@ -90,7 +90,8 @@ def main(docker, db_name, pwd, delim, input_filter, output_dir, only_new, simula
             logger.info(cmd)
             continue
         else:
-            logger.info("ON sql table or view '{}'".format(table))
+            logger.info("Running sql: select * from {table}{where}{order}".format(
+                table=table, where=where, order=order))
         logger.debug("cmdsql='{}'".format(cmd))
         (out, err, code) = runCommand(cmd)
         if code or err:
