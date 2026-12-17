@@ -16,6 +16,8 @@ Changelog
   [chris-adam]
 - Removed the `DefaultDeserializer` registrations of the master select fields: no longer `IObject` fields on Plone 6.
   [chris-adam]
+- Removed the Zope 2 `initialize()` and the commented-out `five:registerPackage` and default profile registrations.
+  [chris-adam]
 
 2.0 (unreleased)
 ------------------

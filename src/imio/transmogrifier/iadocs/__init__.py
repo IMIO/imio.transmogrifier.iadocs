@@ -28,7 +28,3 @@ setup_logger(o_logger)
 ANNOTATION_KEY = "imio.transmogrifier.iadocs"
 
 _ = MessageFactory("imio.transmogrifier.iadocs")
-
-
-def initialize(context):
-    """Initializer called when used as a Zope 2 product."""
