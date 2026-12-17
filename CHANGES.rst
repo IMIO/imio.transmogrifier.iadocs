@@ -14,6 +14,8 @@ Changelog
   [chris-adam]
 - Dropped support for Python 3.10.
   [chris-adam]
+- Removed the `DefaultDeserializer` registrations of the master select fields: no longer `IObject` fields on Plone 6.
+  [chris-adam]
 
 2.0 (unreleased)
 ------------------
